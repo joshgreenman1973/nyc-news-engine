@@ -910,7 +910,7 @@
           </div>
         </div>
       </div>
-      <div class="tagline">The city's public policy journalism, surfaced by insight and importance</div>
+      <div class="tagline">The city's public policy journalism, ranked for depth of reporting and policy relevance</div>
     </div>
   </header>
 
@@ -948,13 +948,13 @@
       Stories are scored for depth, reporting effort, and policy relevance. The feed rebuilds about every 15 minutes, and this page checks for new stories every 5.
       <div class="footer-note">
         <strong>How scoring works:</strong> Stories are ranked by a weighted combination of investigative signals
-        (FOIA, documents obtained, data analysis), explanatory depth (deep dives, explainers, accountability follow-ups),
-        policy topic relevance (housing, criminal justice, transit, fiscal oversight), NYC locality, outlet tier,
-        byline attribution, and recency. Stories mentioning both the mayor and governor get a bonus for
+        (Freedom of Information Act requests, documents obtained, data analysis), explanatory depth (deep dives, explainers, accountability follow-ups),
+        policy topic relevance (housing, criminal justice, transit, fiscal oversight), New York City locality, outlet tier,
+        byline attribution and recency. Stories mentioning both the mayor and governor get a bonus for
         state-city policy significance. Wire-style breaking news, shallow aggregation, listings roundups and
-        event calendars, opinion, sports, and entertainment are deprioritized or excluded. Stories from national
+        event calendars, opinion, sports and entertainment are deprioritized or excluded. Stories from national
         and regional feeds (including the New York Times) are filtered for New York City relevance.
-        Today's Picks requires at least one policy, investigative,
+        Today's Picks requires at least one policy, investigative
         or explanatory signal -- high scores from freshness and outlet tier alone are not enough.
         Opinion pieces (op-eds, editorials, columns) appear in the sidebar but never in Today's Picks.
         "Also notable" needs the same policy substance as Today's Picks. The analysis and newsletter
@@ -965,7 +965,7 @@
         <strong>Buzzing in NYC:</strong> Combines Google News trending results for New York City with hot
         posts from Reddit (r/nyc and r/newyorkcity) when Reddit answers; it often refuses requests from the
         servers that build this page. Weather forecasts are dropped. Reddit posts are filtered to news links only
-        (no self-posts, images, or memes) and ranked by upvotes and comment count. Items that overlap
+        (no self-posts, images or memes) and ranked by upvotes and comment count. Items that overlap
         with stories already in Today's Picks are removed. This section reflects public conversation,
         not editorial judgment -- it may surface stories the scoring algorithm would not prioritize.
         <br><br>
@@ -1185,7 +1185,7 @@
       let main = '';
 
       if (essentials.length > 0) {
-        main += `<div class="section-label"><span class="section-icon">&#9733;</span> Today's picks <span class="tooltip-wrap"><span class="tooltip-icon">?</span><div class="tooltip-bubble">Stories are scored on <strong>depth of reporting</strong> (investigative signals, expert sourcing, data), <strong>policy relevance</strong> (NYC governance, housing, transit, etc.), <strong>outlet independence</strong> (local nonprofits weighted over wire services), and <strong>freshness</strong> (big boost for stories under 3 hours old, tapering out at 12h). Only stories from the last 36 hours (48 on weekends) qualify. Max 2 per outlet to ensure variety.</div></span>`;
+        main += `<div class="section-label"><span class="section-icon">&#9733;</span> Today's picks <span class="tooltip-wrap"><span class="tooltip-icon">?</span><div class="tooltip-bubble">Stories are scored on <strong>depth of reporting</strong> (investigative signals, expert sourcing, data), <strong>policy relevance</strong> (NYC governance, housing, transit, etc.), <strong>outlet independence</strong> (local nonprofits weighted over wire services) and <strong>freshness</strong> (big boost for stories under 3 hours old, tapering out at 12h). Only stories from the last 36 hours (48 on weekends) qualify. Max 2 per outlet.</div></span>`;
         main += `<button class="sort-toggle" id="picks-sort-toggle" onclick="togglePicksSort()"><span class="toggle-icon">↕</span> Newest first</button>`;
         main += `</div>`;
         main += `<div class="picks-container" id="picks-container">`;
