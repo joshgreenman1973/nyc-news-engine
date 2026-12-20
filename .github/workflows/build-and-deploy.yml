@@ -124,10 +124,7 @@ jobs:
             const artifact = data.artifacts.sort((a, b) => b.id - a.id)[0];
             if (!artifact) throw new Error('No github-pages artifact in this run');
 
-            // Pages turns away names that aren't shaped like a commit hash.
-            const version = require('crypto').createHash('sha1')
-              .update(`${context.sha}-${context.runId}-${process.env.GITHUB_RUN_ATTEMPT}`)
-              .digest('hex');
+            const version = `${context.sha}-${context.runId}-${process.env.GITHUB_RUN_ATTEMPT}`;
             const { data: created } = await github.request(
               'POST /repos/{owner}/{repo}/pages/deployments', {
                 ...repo, artifact_id: artifact.id, pages_build_version: version,
