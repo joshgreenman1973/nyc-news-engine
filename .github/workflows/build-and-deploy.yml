@@ -104,53 +104,13 @@ jobs:
             gh api -X DELETE "repos/${{ github.repository }}/actions/artifacts/$id"
           done
 
-      # actions/deploy-pages names every deploy after the commit, and this repo
-      # redeploys one commit every 15 minutes. With the name shared, the status
-      # check reports success at once and the live site has stayed hours behind
-      # (Nov. and Dec. 2026). So this step makes the same API calls as that
-      # action, but gives each run its own version name.
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/github-script@v7
+        uses: actions/deploy-pages@v4
         # Pages has answered with 503s, deploy timeouts and "Failed to get ID
         # Token" often enough to redden the run for reasons nothing in this repo
         # caused. Each cleared on its own, so try a second time before failing.
         continue-on-error: true
-        with:
-          script: |
-            const repo = context.repo;
-            const { data } = await github.rest.actions.listWorkflowRunArtifacts({
-              ...repo, run_id: context.runId, name: 'github-pages' });
-            const artifact = data.artifacts.sort((a, b) => b.id - a.id)[0];
-            if (!artifact) throw new Error('No github-pages artifact in this run');
-
-            const version = `${context.sha}-${context.runId}-${process.env.GITHUB_RUN_ATTEMPT}`;
-            const { data: created } = await github.request(
-              'POST /repos/{owner}/{repo}/pages/deployments', {
-                ...repo, artifact_id: artifact.id, pages_build_version: version,
-                oidc_token: await core.getIDToken() });
-            const id = created.id || created.status_url?.split('/').pop() || version;
-            core.info(`Created deployment ${id} from artifact ${artifact.id}`);
-
-            const failed = ['deployment_failed', 'deployment_perms_error',
-              'deployment_content_failed', 'deployment_cancelled', 'deployment_lost'];
-            let lastError = '';
-            for (let i = 0; i < 48; i++) {
-              await new Promise(r => setTimeout(r, 5000));
-              let status;
-              try {
-                ({ data: { status } } = await github.request(
-                  'GET /repos/{owner}/{repo}/pages/deployments/{id}', { ...repo, id }));
-              } catch (e) {
-                lastError = e.message;
-                core.warning(`Status check failed: ${e.message}`);
-                continue;
-              }
-              core.info(`Status: ${status}`);
-              if (status === 'succeed') return;
-              if (failed.includes(status)) throw new Error(`Pages deploy ended as ${status}`);
-            }
-            throw new Error(`Pages deploy did not finish in four minutes. ${lastError}`);
 
       - name: Retry deploy once
         if: steps.deployment.outcome == 'failure'
