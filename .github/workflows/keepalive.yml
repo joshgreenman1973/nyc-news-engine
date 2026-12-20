@@ -38,8 +38,11 @@ jobs:
             gh api -X PUT "repos/$REPO/actions/workflows/build-and-deploy.yml/enable"
             echo "Re-enabled build-and-deploy.yml (was $state)"
           fi
+          # A run lasts 40 minutes at most. On 2026-12-20 GitHub left one "queued"
+          # with no jobs and refused to cancel it, so anything over two hours old
+          # doesn't count as a running chain.
           active=$(gh api "repos/$REPO/actions/workflows/build-and-deploy.yml/runs?per_page=30" \
-            --jq '[.workflow_runs[] | select(.status != "completed")] | length')
+            --jq '[.workflow_runs[] | select(.status != "completed" and (.created_at | fromdateiso8601) > (now - 7200))] | length')
           if [ "$active" -eq 0 ]; then
             gh workflow run build-and-deploy.yml --repo "$REPO" --ref main
             echo "No build was running or queued; started one."
